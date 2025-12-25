@@ -1,0 +1,20 @@
+<div class="exercise-detail" *ngIf="exercise; else notFound">
+  <h2>{{ exercise.name }}</h2>
+  <p><em>{{ exercise.muscle }}</em></p>
+
+  <div class="video" *ngIf="videoUrl">
+    <iframe width="100%" height="315" [src]="videoUrl" frameborder="0" allowfullscreen></iframe>
+  </div>
+
+  <div class="guide" [innerHTML]="exercise.guide"></div>
+
+  <h4>Common Mistakes</h4>
+  <p>{{ exercise.mistakes }}</p>
+
+  <h4>Pro Tips</h4>
+  <p>{{ exercise.tips }}</p>
+</div>
+
+<ng-template #notFound>
+  <p>Exercise not found.</p>
+</ng-template>

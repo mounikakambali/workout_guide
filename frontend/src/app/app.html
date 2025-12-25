@@ -1,0 +1,19 @@
+<div class="app-container">
+  <header>
+    <h1>Smart Fitness Login</h1>
+    <nav>
+  <!-- Show Login/Register only when not logged in -->
+  <a *ngIf="!role" routerLink="/login" routerLinkActive="active">Login</a>
+  <a *ngIf="!role" routerLink="/register" routerLinkActive="active">Register</a>
+
+  <!-- Show Workout Guide only when logged in and not on login page -->
+  <a *ngIf="showWorkoutGuide()" routerLink="/workout-guide" routerLinkActive="active">Workout Guide</a>
+  <a *ngIf="role" (click)="logout()" style="cursor:pointer">Logout</a>
+</nav>
+
+  </header>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

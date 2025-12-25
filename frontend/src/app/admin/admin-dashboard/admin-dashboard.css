@@ -1,0 +1,10 @@
+.admin-wrap{max-width:1000px;margin:20px auto;padding:16px}
+.admin-header h1{margin:0;font-size:26px}
+.admin-header .muted{color:#666;margin:6px 0 16px}
+.admin-cards{display:flex;gap:12px;flex-wrap:wrap}
+.admin-card{flex:1 1 260px;background:#fff;padding:16px;border-radius:10px;text-decoration:none;color:inherit;box-shadow:0 8px 24px rgba(16,24,40,0.06);transition:transform .15s ease}
+.admin-card:hover{transform:translateY(-6px)}
+.admin-card h3{margin:0 0 6px}
+.admin-card p{margin:0;color:#555}
+
+@media(max-width:720px){.admin-cards{flex-direction:column}}

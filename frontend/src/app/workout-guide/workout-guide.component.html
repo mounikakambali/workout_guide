@@ -1,0 +1,33 @@
+<div class="wg-container">
+  <header class="wg-header">
+    <h1>Workout Guide</h1>
+    <p class="subtitle">Select a category to see exercises</p>
+  </header>
+
+  <section *ngIf="!selectedCategory" class="wg-grid">
+    <article class="wg-card" *ngFor="let c of categories" (click)="openCategory(c)">
+      <div class="card-image">
+        <img [src]="getImageForCategory(c)" alt="{{c}}" />
+      </div>
+      <div class="card-title">
+        <h3>{{ c }}</h3>
+      </div>
+    </article>
+  </section>
+
+  <section *ngIf="selectedCategory" class="wg-list">
+    <button class="back" (click)="backToCategories()">← Back</button>
+    <h2>{{ selectedCategory }}</h2>
+    <ul>
+      <li *ngFor="let ex of getExercisesForSelectedCategory()" class="exercise-item">
+        <div>
+          <strong>{{ ex.name }}</strong>
+          <p class="muscle">{{ ex.muscle }}</p>
+        </div>
+        <div class="actions">
+          <button (click)="viewExercise(ex)">View</button>
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>

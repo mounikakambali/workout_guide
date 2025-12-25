@@ -1,0 +1,45 @@
+<div class="register-container">
+    <h2>Register</h2>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" formControlName="name" placeholder="Enter your name">
+            <div *ngIf="registerForm.get('name')?.touched && registerForm.get('name')?.invalid" class="error">
+                Name is required
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" formControlName="email" placeholder="Enter your email">
+            <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="error">
+                Valid email is required
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" formControlName="password" placeholder="Enter password">
+            <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="error">
+                Password must be at least 6 characters
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" formControlName="confirmPassword"
+                placeholder="Confirm password">
+            <div *ngIf="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched"
+                class="error">
+                Passwords do not match
+            </div>
+        </div>
+
+        <button type="submit" [disabled]="registerForm.invalid">Register</button>
+
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+        <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+
+        <p>Already have an account? <a routerLink="/login">Login here</a></p>
+    </form>
+</div>
